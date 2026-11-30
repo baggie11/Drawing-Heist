@@ -1,0 +1,38 @@
+services:
+  postgres:
+    extends:
+      file: docker-compose.yml
+      service: postgres
+  redis:
+    extends:
+      file: docker-compose.yml
+      service: redis
+  server-1:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 3001
+      INSTANCE_ID: server-1
+      DATABASE_URL: postgresql://drawing_heist:drawing_heist_local@postgres:5432/drawing_heist
+      REDIS_URL: redis://redis:6379
+    depends_on: [postgres, redis]
+  server-2:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 3001
+      INSTANCE_ID: server-2
+      DATABASE_URL: postgresql://drawing_heist:drawing_heist_local@postgres:5432/drawing_heist
+      REDIS_URL: redis://redis:6379
+    depends_on: [postgres, redis]
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["3001:80"]
+    volumes:
+      - ./nginx/scale.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [server-1, server-2]
+volumes:
+  postgres_data:
+  redis_data:

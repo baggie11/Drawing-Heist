@@ -185,6 +185,23 @@ docker compose down -v     # stop containers and delete local data volumes
 
 The server creates `player_profiles`, `matches`, and `match_players` automatically on startup.
 
+## Scaling mode
+
+The scale configuration targets the friends/portfolio tier: **50 rooms, about 400 concurrent players, and two server instances**. Redis enables the Socket.IO adapter, so broadcasts reach clients attached to either instance. Clients use WebSocket-only Socket.IO transport; nginx forwards WebSocket upgrade headers, so cookie-based sticky sessions are not required.
+
+```bash
+docker compose -f docker-compose.scale.yml up --build
+```
+
+The scale entry point is `http://localhost:3001`; nginx forwards traffic to `server-1` and `server-2`. Give every deployed server a unique `INSTANCE_ID` and the same `DATABASE_URL` and `REDIS_URL`.
+
+Useful operational endpoints:
+
+- `GET /health` — instance ID, local room count, and persistence configuration
+- `GET /metrics` — Prometheus-style socket, room, accepted-action, and rejected-action counters
+
+For the complete room-state, lease, failure-mode, and transport design, see [docs/scaling.md](docs/scaling.md).
+
 ## Architecture
 
 ```text
