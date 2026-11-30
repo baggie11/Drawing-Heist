@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: drawing-heist-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: drawing_heist
+      POSTGRES_USER: drawing_heist
+      POSTGRES_PASSWORD: drawing_heist_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    container_name: drawing-heist-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+volumes:
+  postgres_data:
+  redis_data:

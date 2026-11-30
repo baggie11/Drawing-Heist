@@ -1,0 +1,19 @@
+/* Kept last so landing-page placement always wins over base skin styles. */
+.landing{min-height:100vh}.modal-back{position:absolute;top:95px;right:9vw;left:auto;bottom:auto;width:420px;background:transparent;display:block;z-index:3}.modal{width:100%;background:#fffdf4;border:2px solid #292735;border-radius:4px;box-shadow:7px 7px 0 #2d5262;padding:22px}.modal:before{content:'✦ pick a disguise ✦';position:absolute;top:-30px;left:14px;color:#ef755f;font:700 12px 'DM Mono'}.modal h2,.modal p,.modal-icon,.modal .x{display:none}.modal label{color:#2d5262;font-weight:bold}.modal input{color:#292735;background:#fff;border:2px solid #292735;border-radius:3px}.modal .avatars button,.modal .modes button{background:#f5e7c4;border:2px solid #292735;border-radius:4px}.modal .avatars .selected,.modal .modes .selected{background:#f1bd57;outline:none;box-shadow:2px 2px 0 #292735}.modal .tabs{border-bottom:2px dashed #2d5262}.modal .tabs .active{color:#ef755f;border-color:#ef755f}.modal .primary{background:#ef755f;border:2px solid #292735;border-radius:4px;box-shadow:4px 4px 0 #292735}
+/* Keep the landing illustration clear of the form rather than allowing a collision. */
+.art-card{right:calc(9vw + 455px);top:155px;z-index:1}
+@media(max-width:1100px){.hero{padding-right:48vw}.art-card{display:none}.modal-back{right:5vw}.how{padding-right:48vw}}
+@media(max-width:850px){.hero{min-height:auto;padding:56px 7vw 22px}.hero-actions{display:none}.modal-back{position:relative;top:auto;right:auto;left:auto;bottom:auto;width:auto;margin:30px 7vw 46px;z-index:1}.how{padding:32px 7vw 65px}.art-card{display:none}}
+@media(max-width:520px){.modal-back{margin:28px 20px 44px}.modal{padding:18px}.avatars{gap:5px}.avatars button{font-size:19px;padding:6px}.modes{flex-wrap:wrap}.hero{padding:48px 24px 12px}.hero h1{font-size:48px}.how{padding:28px 24px 52px}}
+
+/* Desktop composition: the hero and setup card each own a column. */
+@media(min-width:1101px){
+  .landing .hero{min-height:720px;padding:90px 52% 95px 10vw}
+  .landing .hero-actions{display:none}
+  .landing .hero h1{max-width:680px;font-size:clamp(58px,6vw,96px);overflow-wrap:normal}
+  .landing .hero>p{width:auto;max-width:540px}
+  .landing .art-card{display:none!important}
+  .landing .modal-back{top:124px;right:9vw;width:min(420px,31vw)}
+  .landing .modal{min-height:510px}
+  .landing .how{padding-right:52%;gap:48px}
+}
